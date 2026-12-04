@@ -44,8 +44,10 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;margin:0}
 .jx{position:absolute;top:30%;left:0;z-index:2;animation:jx 9s linear infinite}
 .jx svg{width:130px;display:block;animation:jy 9s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
 .jx.b{top:52%;animation-duration:13s;animation-delay:-5s}.jx.b svg{width:80px;animation-duration:13s;animation-delay:-5s}
+.jx.c{top:66%;animation-duration:11s;animation-delay:-3s}.jx.c svg{width:105px;animation-duration:11s;animation-delay:-3s}
+.jx.d{top:22%;animation-duration:15s;animation-delay:-9s}.jx.d svg{width:90px;animation-duration:15s;animation-delay:-9s}
 @keyframes jx{0%{transform:translateX(-25vw)}100%{transform:translateX(115vw)}}
-@keyframes jy{0%,100%{transform:translateY(70px) rotate(28deg)}50%{transform:translateY(-60px) rotate(-8deg)}}
+@keyframes jy{0%,100%{transform:translateY(70px)}50%{transform:translateY(-60px)}}
 .bub{position:absolute;bottom:-30px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);animation:rise linear infinite;z-index:1}
 @keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
 .wave{position:absolute;left:0;bottom:-1px;width:200%;height:110px;z-index:4;animation:wv 9s linear infinite}
@@ -135,13 +137,20 @@ footer small{display:block;opacity:.7;margin-top:12px}
   <a class="br" href="#inicio">🐟<span> Peixe Voador</span></a>
   <nav class="tn"><a href="#inicio">Início</a><a href="#sermao">Sermão</a><a href="#bds">BD</a><a href="#jogo">Jogo</a></nav>
 </header>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="V" viewBox="0 0 100 100"><path d="M10 52Q45 22 80 46L96 32 90 52 96 72 80 58Q45 82 10 52Z" fill="#2fa3d8" stroke="#fff" stroke-width="2"/><path d="M42 40Q55 6 80 12Q66 30 58 44Z" fill="#bfeaff" stroke="#fff" stroke-width="2"/><rect x="15" y="43" width="14" height="9" rx="3" fill="#111"/><rect x="31" y="43" width="14" height="9" rx="3" fill="#111"/><path d="M29 47h3" stroke="#111" stroke-width="3"/><path d="M44 58Q54 76 66 60" fill="none" stroke="#f5c518" stroke-width="5"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="V" viewBox="0 0 100 100"><defs><clipPath id="comic-v"><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z"/></clipPath></defs><g clip-path="url(#comic-v)"><svg x="0" y="0" width="100" height="100" viewBox="0 45 300 300" preserveAspectRatio="xMidYMid slice"><image href="comics/confusao-no-rio.png" width="1213" height="1296"/></svg></g><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="R" viewBox="0 0 100 100"><defs><clipPath id="comic-r"><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z"/></clipPath></defs><g clip-path="url(#comic-r)"><svg x="0" y="0" width="100" height="100" viewBox="760 410 300 300" preserveAspectRatio="xMidYMid slice"><image href="comics/confusao-no-rio.png" width="1213" height="1296"/></svg></g><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="G" viewBox="0 0 100 100"><defs><clipPath id="comic-g"><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z"/></clipPath></defs><g clip-path="url(#comic-g)"><svg x="0" y="0" width="100" height="100" viewBox="0 480 340 300" preserveAspectRatio="xMidYMid slice"><image href="comics/confusao-no-rio.png" width="1213" height="1296"/></svg></g><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="O" viewBox="0 0 100 100"><defs><clipPath id="comic-o"><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z"/></clipPath></defs><g clip-path="url(#comic-o)"><svg x="0" y="0" width="100" height="100" viewBox="0 930 340 340" preserveAspectRatio="xMidYMid slice"><image href="comics/confusao-no-rio.png" width="1213" height="1296"/></svg></g><path d="M92 50Q60 20 28 39Q22 50 28 61Q60 80 92 50Z M29 50L5 29 13 50 5 71Z M45 39Q47 12 70 27L56 42Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></symbol>
+</defs></svg>
 
 <div class="pgv" id="p-inicio">
   <header class="hero">
     <div class="sun"></div>
     <div class="jx"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#V"/></svg></div>
-    <div class="jx b"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#V"/></svg></div>
+    <div class="jx b"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#R"/></svg></div>
+    <div class="jx c"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#G"/></svg></div>
+    <div class="jx d"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#O"/></svg></div>
     <div class="in">
       <small>Padre António Vieira · 1654</small>
       <h1><span>O Peixe</span> <span>Voador</span></h1>

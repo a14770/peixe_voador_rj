@@ -17,11 +17,11 @@ O jogo da página `jogo.html` aparece incorporado na secção Jogo do `index.htm
 Depois de entrares como administrador, usa **Gerir conteúdo** na barra superior para:
 
 - criar bandas desenhadas, carregar páginas, acrescentar páginas ou apagar páginas e livros;
-- criar peixes para a loja, escolhendo nome, emoji, cor e preço.
+- criar peixes animados para a loja, escolhendo nome, cauda, cara, barbatana, cor, habilidade e preço, com emoji decorativo ou fotografia da cara opcionais.
 
 Na loja do jogo, o administrador pode pré-visualizar qualquer peixe sem o desbloquear. Os restantes jogadores pagam o preço indicado; a moeda, os desbloqueios e o peixe equipado ficam guardados neste navegador.
 
-As imagens são comprimidas e as alterações ficam guardadas no `localStorage` deste navegador. Não são sincronizadas entre dispositivos nem publicadas para outros visitantes.
+As imagens são comprimidas e as alterações ficam guardadas no `localStorage` deste navegador. Não são sincronizadas entre dispositivos nem publicadas para outros visitantes. Na abertura, os peixes usam recortes da banda desenhada e nadam de perfil para a direita.
 
 ## Acesso de administrador
 

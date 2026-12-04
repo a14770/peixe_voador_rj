@@ -75,6 +75,12 @@ try{
  var storedFish=JSON.parse(localStorage.getItem('pvCustomFish')||'[]');
  if(Array.isArray(storedFish))customFish=storedFish.filter(function(f){return f&&typeof f.id==='string'&&typeof f.name==='string'&&/^#[0-9a-f]{6}$/i.test(f.color)&&typeof f.emoji==='string'&&isFinite(+f.price)});
 }catch(e){console.error('Não foi possível carregar os peixes personalizados.',e)}
+var customFaceImages={};
+customFish.forEach(function(f){
+ if(typeof f.faceImage==='string'&&/^data:image\/(?:webp|png|jpeg);base64,/.test(f.faceImage)&&f.faceImage.length<=300000){
+  var image=new Image();image.src=f.faceImage;customFaceImages[f.id]=image;
+ }
+});
 
 /* Habilidades: as quatro primeiras vêm do sermão; as restantes são interpretações */
 var ABL={
@@ -89,7 +95,8 @@ var ABL={
 };
 customFish.forEach(function(f){
  SK.push({id:f.id,n:f.name,tag:'Personalizado',p:Math.max(0,+f.price)});
- ABL[f.id]={n:'Escudo',cd:12};
+ var ability=ABL[f.ability]?f.ability:'baiacu';
+ ABL[f.id]={n:ABL[ability].n,cd:ABL[ability].cd};
 });
 
 var wallet=0,owned=['voador'],skin='voador',playerSkin='voador';
@@ -130,6 +137,8 @@ function end(m){mode='over';why=m;overAt=Date.now();burst(FX,fish.y,22,'#bfeaff'
 function useAb(){
  if(mode!=='play'||abCd>0)return;
  var k=skin;
+ var custom=customFish.find(function(f){return f.id===skin});
+ if(custom)k=ABL[custom.ability]?custom.ability:'baiacu';
  if(k==='voador'){tFly=3;burst(FX,fish.y,14,'#bfeaff',120)}
  else if(k==='roncador'){obs=obs.filter(function(o){if(o.k!=='s'){burst(o.x,o.y,12,'#fff',120);return false}return true})}
  else if(k==='pegador'){tMag=4}
@@ -138,7 +147,6 @@ function useAb(){
  else if(k==='rj'){slow=4}
  else if(k==='baiacu'){shield=true}
  else if(k==='santo'){score+=10;shield=true;burst(FX,fish.y,16,'#ffe066',140)}
- else if(customFish.some(function(f){return f.id===k})){shield=true;inv=1;burst(FX,fish.y,12,'#7fe0ff',120)}
  abCd=ABL[k].cd;
 }
 
@@ -231,13 +239,32 @@ function eyeAt(x,y,r){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,6.3);
 function wingD(col,sc3,wa,ox2,oy2){ctx.save();ctx.translate(ox2===undefined?-2:ox2,oy2===undefined?-7:oy2);ctx.rotate(-.3+wa);ctx.scale(sc3,sc3);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(14,-34,-22,-30);ctx.quadraticCurveTo(-8,-14,0,0);ctx.fill();ctx.stroke();ctx.restore()}
 function tailD(col,x,l,h,sw){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x-l,-h+sw);ctx.lineTo(x-l*.7,0);ctx.lineTo(x-l,h+sw);ctx.closePath();ctx.fill();ctx.stroke()}
 function bodyD(col,rx,ry){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.3);ctx.fill();ctx.stroke()}
+function customTail(style,col,sw){
+ if(style==='forked'){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-18,0);ctx.lineTo(-35,-13+sw);ctx.lineTo(-28,0);ctx.lineTo(-35,13+sw);ctx.closePath();ctx.fill();ctx.stroke()}
+ else if(style==='rounded'){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(-27,0,10,11+sw*.2,0,0,6.3);ctx.fill();ctx.stroke()}
+ else tailD(col,-18,18,13,sw)
+}
+function customFin(style,wa){
+ if(style==='small')wingD('#d9f3ff',.5,wa);
+ else if(style==='round'){ctx.save();ctx.translate(-2,-13);ctx.rotate(wa*.25);ctx.fillStyle='#d9f3ff';ctx.beginPath();ctx.ellipse(0,0,9,5,0,0,6.3);ctx.fill();ctx.stroke();ctx.restore()}
+ else wingD('#d9f3ff',.7,wa)
+}
+function customFace(style,faceImage){
+ if(faceImage&&faceImage.complete&&faceImage.naturalWidth){
+  ctx.save();ctx.beginPath();ctx.arc(14,-3,7,0,6.3);ctx.clip();ctx.drawImage(faceImage,7,-10,14,14);ctx.restore();
+  ctx.beginPath();ctx.arc(14,-3,7,0,6.3);ctx.stroke()
+ }else eyeAt(14,-3,style==='surprised'?4:3.2);
+ if(style==='angry'){ctx.beginPath();ctx.moveTo(10,-9);ctx.lineTo(17,-6);ctx.moveTo(19,5);ctx.lineTo(25,5);ctx.stroke()}
+ else if(style==='surprised'){ctx.beginPath();ctx.arc(22,5,2.5,0,6.3);ctx.stroke()}
+ else{ctx.beginPath();ctx.moveTo(19,3);ctx.quadraticCurveTo(22,7,26,3);ctx.stroke()}
+}
 function drawFish(id,x,y,rot,tt,pp,kk){
  var wa=Math.sin(pp)*.7-(kk>0?.6:0),sw=Math.sin(pp*.8)*4;
  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.lineWidth=2;ctx.strokeStyle='#0b2a3a';ctx.lineJoin='round';
  var custom=customFish.find(function(f){return f.id===id});
  if(custom){
-  tailD(custom.color,-18,18,13,sw);bodyD(custom.color,23,13);wingD('#d9f3ff',.7,wa);eyeAt(14,-3,3.2);
-  ctx.font='12px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(custom.emoji,0,2);
+  customTail(custom.tail,custom.color,sw);bodyD(custom.color,23,13);customFin(custom.fin,wa);customFace(custom.face,customFaceImages[custom.id]);
+  if(custom.emoji){ctx.font='10px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(custom.emoji,-7,2)}
   ctx.restore();return}
  if(id==='baiacu'){
   tailD('#d9a928',-14,12,9,sw);
