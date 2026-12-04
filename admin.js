@@ -162,7 +162,7 @@
       var row = document.createElement('div');
       row.className = 'adm-entry-head';
       var title = document.createElement('strong');
-      var abilityNames = {voador:'Voo',roncador:'Ronco',pegador:'Íman',polvo:'Disfarce',sardinha:'Cardume',rj:'Câmara lenta',baiacu:'Escudo',santo:'Bênção'};
+      var abilityNames = {voador:'Voo',roncador:'Ronco',pegador:'Íman',polvo:'Disfarce',sardinha:'Cardume',rj:'Câmara lenta',baiacu:'Escudo',santo:'Bênção',chuva:'Chuva de moedas',teleporte:'Teleporte trapalhão',piada:'Trocadilho do peixe'};
       title.textContent = (item.emoji ? item.emoji + ' ' : '') + item.name + ' · ' + item.price + ' moedas · ' + (abilityNames[item.ability] || 'Escudo');
       var remove = document.createElement('button');
       remove.type = 'button';
@@ -200,6 +200,20 @@
       small: 'M49 22Q54 11 68 20L59 27Z',
       round: 'M49 23Q52 10 65 15Q74 19 63 27Z'
     };
+    var patternShapes = {
+      plain: '',
+      stripes: 'M42 25V45M51 20V50M60 19V51M69 21V48',
+      spots: 'M39 31a2 2 0 1 0 0 .1M49 40a2 2 0 1 0 0 .1M59 29a2 2 0 1 0 0 .1M69 40a2 2 0 1 0 0 .1',
+      scales: 'M38 31q5-7 10 0m-7 10q5-7 10 0m2-11q5-7 10 0m-7 10q5-7 10 0m2-10q5-7 10 0'
+    };
+    var accessoryShapes = {
+      none: '',
+      sunglasses: 'M70 24h7v6h-7zM79 24h7v6h-7zM77 26h2',
+      crown: 'M68 22L68 16L73 20L77 13L82 20L87 16L86 23Z',
+      cap: 'M68 21Q76 14 84 21L88 24H67Z',
+      bow: 'M72 20L66 15L66 25L72 22L79 25L79 15Z'
+    };
+    var accessoryColors = {none:'none',sunglasses:'#101b25',crown:'#ffd23f',cap:'#101b25',bow:'#ed493e'};
     var form = document.getElementById('adm-new-fish');
     var tail = form.querySelector('#adm-fish-tail').value;
     var fin = form.querySelector('#adm-fish-fin').value;
@@ -209,6 +223,11 @@
     document.getElementById('adm-preview-tail').setAttribute('fill', form.querySelector('#adm-fish-color').value);
     document.getElementById('adm-preview-fin').setAttribute('d', finShapes[fin] || finShapes.wing);
     document.getElementById('adm-preview-body').setAttribute('fill', form.querySelector('#adm-fish-color').value);
+    document.getElementById('adm-preview-pattern').setAttribute('d', patternShapes[form.querySelector('#adm-fish-pattern').value] || '');
+    var previewAccessory = document.getElementById('adm-preview-accessory');
+    var accessory = form.querySelector('#adm-fish-accessory').value;
+    previewAccessory.setAttribute('d', accessoryShapes[accessory] || '');
+    previewAccessory.setAttribute('fill', accessoryColors[accessory] || 'none');
     document.getElementById('adm-preview-emoji').textContent = form.querySelector('#adm-fish-emoji').value;
     var previewFace = document.getElementById('adm-preview-face');
     if (faceImage) {
@@ -306,11 +325,13 @@
       '<div id="adm-comic-list"></div></section>' +
       '<section class="adm-card"><h3>Peixes personalizados</h3>' +
       '<form id="adm-new-fish"><input id="adm-fish-name" placeholder="Nome do peixe" maxlength="24" required>' +
-      '<div class="adm-fish-maker"><svg class="adm-fish-preview" viewBox="0 0 100 70" aria-hidden="true"><defs><clipPath id="adm-face-clip"><circle cx="77" cy="30" r="7"/></clipPath></defs><g class="adm-preview-body"><path id="adm-preview-tail" class="adm-preview-tail" fill="#2fa3d8" stroke="#0b2a3a" stroke-width="2"/><ellipse id="adm-preview-body" cx="58" cy="35" rx="30" ry="17" fill="#2fa3d8" stroke="#0b2a3a" stroke-width="2"/><path id="adm-preview-fin" d="M47 22Q47 3 77 17Q63 20 57 28Z" fill="#bfeaff" stroke="#0b2a3a" stroke-width="2"/><circle id="adm-preview-eye" cx="77" cy="30" r="3" fill="#111"/><image id="adm-preview-face" x="70" y="23" width="14" height="14" preserveAspectRatio="xMidYMid slice" clip-path="url(#adm-face-clip)" visibility="hidden"/><path id="adm-preview-brow" fill="none" stroke="#0b2a3a" stroke-width="2" stroke-linecap="round"/><path id="adm-preview-mouth" fill="none" stroke="#0b2a3a" stroke-width="2" stroke-linecap="round"/><ellipse id="adm-preview-mouth-surprised" cx="87" cy="40" rx="2.5" ry="3" fill="none" stroke="#0b2a3a" stroke-width="2" visibility="hidden"/><text id="adm-preview-emoji" x="48" y="40" text-anchor="middle" font-size="12"></text></g></svg>' +
+      '<div class="adm-fish-maker"><svg class="adm-fish-preview" viewBox="0 0 100 70" aria-hidden="true"><defs><clipPath id="adm-face-clip"><circle cx="77" cy="30" r="11"/></clipPath><clipPath id="adm-body-clip"><ellipse cx="58" cy="35" rx="30" ry="17"/></clipPath></defs><g class="adm-preview-body"><path id="adm-preview-tail" class="adm-preview-tail" fill="#2fa3d8" stroke="#0b2a3a" stroke-width="2"/><ellipse id="adm-preview-body" cx="58" cy="35" rx="30" ry="17" fill="#2fa3d8" stroke="#0b2a3a" stroke-width="2"/><path id="adm-preview-pattern" d="" fill="none" stroke="#fff" stroke-width="2" opacity=".55" clip-path="url(#adm-body-clip)"/><path id="adm-preview-fin" d="M47 22Q47 3 77 17Q63 20 57 28Z" fill="#bfeaff" stroke="#0b2a3a" stroke-width="2"/><circle id="adm-preview-eye" cx="77" cy="30" r="3" fill="#111"/><image id="adm-preview-face" x="66" y="19" width="22" height="22" preserveAspectRatio="xMidYMid slice" clip-path="url(#adm-face-clip)" visibility="hidden"/><path id="adm-preview-brow" fill="none" stroke="#0b2a3a" stroke-width="2" stroke-linecap="round"/><path id="adm-preview-mouth" fill="none" stroke="#0b2a3a" stroke-width="2" stroke-linecap="round"/><ellipse id="adm-preview-mouth-surprised" cx="87" cy="40" rx="2.5" ry="3" fill="none" stroke="#0b2a3a" stroke-width="2" visibility="hidden"/><path id="adm-preview-accessory" d="" fill="none" stroke="#0b2a3a" stroke-width="2" stroke-linejoin="round"/><text id="adm-preview-emoji" x="48" y="40" text-anchor="middle" font-size="12"></text></g></svg>' +
       '<div><label>Cauda: <select id="adm-fish-tail"><option value="classic">Clássica</option><option value="forked">Bifurcada</option><option value="rounded">Redonda</option></select></label>' +
       '<label>Cara: <select id="adm-fish-face"><option value="friendly">Alegre</option><option value="surprised">Surpreendida</option><option value="angry">Zangada</option></select></label>' +
       '<label>Barbatana: <select id="adm-fish-fin"><option value="wing">Voadora</option><option value="small">Pequena</option><option value="round">Arredondada</option></select></label>' +
-      '<label>Habilidade: <select id="adm-fish-ability"><option value="voador">Voo</option><option value="roncador">Ronco (afasta aves)</option><option value="pegador">Íman de moedas</option><option value="polvo">Invisibilidade</option><option value="sardinha">Moedas a dobrar</option><option value="rj">Câmara lenta</option><option value="baiacu">Escudo</option><option value="santo">Bênção (+10 pontos)</option></select></label></div></div>' +
+      '<label>Padrão: <select id="adm-fish-pattern"><option value="plain">Liso</option><option value="stripes">Riscas</option><option value="spots">Bolinhas</option><option value="scales">Escamas</option></select></label>' +
+      '<label>Acessório: <select id="adm-fish-accessory"><option value="none">Nenhum</option><option value="sunglasses">Óculos de sol</option><option value="crown">Coroa</option><option value="cap">Boné</option><option value="bow">Laço</option></select></label>' +
+      '<label>Habilidade: <select id="adm-fish-ability"><option value="voador">Voo</option><option value="roncador">Ronco (afasta aves)</option><option value="pegador">Íman de moedas</option><option value="polvo">Invisibilidade</option><option value="sardinha">Moedas a dobrar</option><option value="rj">Câmara lenta</option><option value="baiacu">Escudo</option><option value="santo">Bênção (+10 pontos)</option><option value="chuva">Chuva de moedas (8 s de íman e moedas a dobrar)</option><option value="teleporte">Teleporte trapalhão (com proteção)</option><option value="piada">Trocadilho do peixe (+3 pontos e moedas)</option></select></label></div></div>' +
       '<label>A tua cara (imagem opcional): <input id="adm-fish-face-file" type="file" accept="image/*"></label>' +
       '<small class="adm-note">A imagem fica guardada apenas neste navegador.</small>' +
       '<input id="adm-fish-emoji" placeholder="Emoji decorativo (opcional)" maxlength="4">' +
@@ -425,6 +446,8 @@
           tail: document.getElementById('adm-fish-tail').value,
           face: document.getElementById('adm-fish-face').value,
           fin: document.getElementById('adm-fish-fin').value,
+          pattern: document.getElementById('adm-fish-pattern').value,
+          accessory: document.getElementById('adm-fish-accessory').value,
           ability: document.getElementById('adm-fish-ability').value,
           faceImage: fishFaceImage,
           price: price
