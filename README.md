@@ -1,21 +1,30 @@
-# peixe_voador_rj
+# Peixe Voador RJ
 
-## Administração das bandas desenhadas
+## Executar localmente
 
-A gestão de bandas desenhadas usa Supabase para guardar os títulos, páginas e imagens, com autenticação e permissões de administrador.
+Na pasta do projeto, inicia um servidor estático:
 
-1. Cria um projeto no [Supabase](https://supabase.com/).
-2. Executa `supabase/schema.sql` no SQL Editor do projeto.
-3. Cria a conta do administrador em **Authentication → Users** e copia o respetivo User UID.
-4. Autoriza essa conta no SQL Editor:
+```sh
+python3 -m http.server 4173
+```
 
-   ```sql
-   insert into public.admin_users (user_id)
-   values ('UUID-DO-ADMIN');
-   ```
+Abre `http://localhost:4173`.
 
-5. Em `supabase-config.js`, preenche a URL do projeto e a chave pública (anon/publishable) encontrada em **Project Settings → API**.
-   **Nunca uses a chave `service_role` neste site.**
-6. Publica os ficheiros atualizados. Em **Bandas desenhadas → Gestão das BD**, o administrador pode iniciar sessão, enviar imagens e apagar bandas desenhadas.
+## Jogo e conteúdo
 
-As imagens ficam publicamente acessíveis para os visitantes do site; só administradores autenticados podem enviar ou apagar conteúdo. As permissões são aplicadas no Supabase, não apenas escondidas na interface.
+O jogo da página `jogo.html` aparece incorporado na secção Jogo do `index.html`.
+
+Depois de entrares como administrador, usa **Gerir conteúdo** na barra superior para:
+
+- criar bandas desenhadas, carregar páginas, acrescentar páginas ou apagar páginas e livros;
+- criar peixes para a loja, escolhendo nome, emoji, cor e preço.
+
+Na loja do jogo, os peixes são gratuitos para a sessão admin; os restantes visitantes continuam a pagar o preço indicado.
+
+As imagens são comprimidas e as alterações ficam guardadas no `localStorage` deste navegador. Não são sincronizadas entre dispositivos nem publicadas para outros visitantes.
+
+## Acesso de administrador
+
+`auth.js` contém os campos `EMAIL` e `HASH`. O hash esperado é SHA-256 da palavra-passe.
+
+Este login é feito no navegador e serve apenas para desbloquear funcionalidades da interface. **Não é uma proteção segura**: o código e o hash são públicos, e as alterações feitas no navegador não são automaticamente partilhadas com outros visitantes.
