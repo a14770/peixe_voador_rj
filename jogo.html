@@ -92,16 +92,17 @@ customFish.forEach(function(f){
  ABL[f.id]={n:'Escudo',cd:12};
 });
 
-var wallet=0,owned=['voador'],skin='voador';
+var wallet=0,owned=['voador'],skin='voador',playerSkin='voador';
 try{wallet=+localStorage.getItem('pvCoins')||0;owned=JSON.parse(localStorage.getItem('pvOwned')||'["voador"]');skin=localStorage.getItem('pvSkin')||'voador'}catch(e){}
 if(!Array.isArray(owned)||owned.indexOf('voador')<0)owned=['voador'];
 if(owned.indexOf(skin)<0)skin='voador';
+playerSkin=skin;
 var adminMode=false;
 function isAdminMode(){
  try{return window.parent!==window&&!!window.parent.Admin&&window.parent.Admin.isAdmin()}
  catch(e){console.error('Não foi possível verificar o modo de administrador do jogo.',e);return false}
 }
-function saveW(){try{localStorage.setItem('pvCoins',wallet);localStorage.setItem('pvOwned',JSON.stringify(owned));localStorage.setItem('pvSkin',skin)}catch(e){}}
+function saveW(){try{localStorage.setItem('pvCoins',wallet);localStorage.setItem('pvOwned',JSON.stringify(owned));localStorage.setItem('pvSkin',playerSkin)}catch(e){}}
 function skname(){for(var i=0;i<SK.length;i++)if(SK[i].id===skin)return SK[i].n;return ''}
 
 /* ---------- Helpers de desenho ---------- */
@@ -307,8 +308,8 @@ function drawShop(){
   ctx.fillStyle='#4d5d6e';ctx.font='600 13px system-ui,sans-serif';ctx.fillText(k.tag+' · ⚡ '+ABL[k.id].n,x+96,y+54);
   var label,fill;
   if(eq){label='Em uso';fill='#2ecc71';}
+  else if(adminMode){label='Prévia';fill='#2ecc71';}
   else if(own){label='Equipar';fill='#8fd3f4';}
-  else if(adminMode){label='Grátis';fill='#2ecc71';}
   else if(wallet>=k.p){label='🪙 '+k.p;fill='#ffd23f';}
   else{label='Faltam '+(k.p-wallet);fill='#d5dde6';}
   var br={x:x+w-112,y:y+22,w:98,h:40};
@@ -417,12 +418,10 @@ cv.addEventListener('pointerup',function(e){
     if(r.act==='back'){mode='idle'}
     else if(r.act==='buy'){
      var k=r.k;
-     if(owned.indexOf(k.id)>=0){skin=k.id;saveW()}
-     else{
-      var isAdmin=isAdminMode();
-      adminMode=isAdmin;
-      if(isAdmin||wallet>=k.p){if(!isAdmin)wallet-=k.p;owned.push(k.id);skin=k.id;saveW()}
-     }
+     adminMode=isAdminMode();
+     if(adminMode){skin=k.id}
+     else if(owned.indexOf(k.id)>=0){skin=k.id;playerSkin=k.id;saveW()}
+     else if(wallet>=k.p){wallet-=k.p;owned.push(k.id);skin=k.id;playerSkin=k.id;saveW()}
     }
     break;
    }

@@ -19,7 +19,7 @@ Depois de entrares como administrador, usa **Gerir conteúdo** na barra superior
 - criar bandas desenhadas, carregar páginas, acrescentar páginas ou apagar páginas e livros;
 - criar peixes para a loja, escolhendo nome, emoji, cor e preço.
 
-Na loja do jogo, os peixes são gratuitos para a sessão admin; os restantes visitantes continuam a pagar o preço indicado.
+Na loja do jogo, o administrador pode pré-visualizar qualquer peixe sem o desbloquear. Os restantes jogadores pagam o preço indicado; a moeda, os desbloqueios e o peixe equipado ficam guardados neste navegador.
 
 As imagens são comprimidas e as alterações ficam guardadas no `localStorage` deste navegador. Não são sincronizadas entre dispositivos nem publicadas para outros visitantes.
 
